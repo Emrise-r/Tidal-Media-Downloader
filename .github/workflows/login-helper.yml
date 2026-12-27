@@ -1,0 +1,48 @@
+name: Login helper APK
+
+on:
+  push:
+    tags: ['login-helper-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TIDALDL-ANDROID
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the app version
+        run: |
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+          if [ "$GITHUB_REF_NAME" != "login-helper-v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version"
+            exit 1
+          fi
+
+      - name: Install the SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+
+      - name: Build and sign
+        env:
+          HELPER_KEYSTORE_BASE64: ${{ secrets.HELPER_KEYSTORE_BASE64 }}
+          HELPER_KEYSTORE_PASSWORD: ${{ secrets.HELPER_KEYSTORE_PASSWORD }}
+          HELPER_KEY_ALIAS: ${{ secrets.HELPER_KEY_ALIAS }}
+        run: |
+          export HELPER_KEYSTORE="$RUNNER_TEMP/helper.jks"
+          echo "$HELPER_KEYSTORE_BASE64" | base64 -di > "$HELPER_KEYSTORE"
+          python3 build.py --release
+          cd build && sha256sum tidal-dl-login-helper.apk > tidal-dl-login-helper.apk.sha256
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest \
+            --title "tidal-dl login helper ${GITHUB_REF_NAME#login-helper-v}" \
+            --notes "Android app that completes the tidal-dl login in Termux. Install it once, then run tidal-dl and choose 7, then 5." \
+            build/tidal-dl-login-helper.apk build/tidal-dl-login-helper.apk.sha256

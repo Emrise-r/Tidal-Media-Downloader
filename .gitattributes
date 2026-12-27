@@ -1,3 +1,5 @@
 *.py linguist-language=python
 *.xaml linguist-language=csharp
 *.cs linguist-language=csharp
+# Bash fails on Windows line endings.
+*.sh text eol=lf

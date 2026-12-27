@@ -1,5 +1,19 @@
-TYPE tidal-dl
-USE  pip3 install tidal-dl --upgrade
+TYPE tidal-dl-max (command: tidal-dl)
+USE  pip install tidal-dl-max --upgrade
+
+#### v2026-12-28
+
+- [X] Android (Termux): automatic login with the login helper app
+- [X] Fix the first menu input being lost after an automatic login
+- [X] Fix the paste prompt not listening after an empty line
+- [X] Fix the update check looking at the wrong package
+
+#### v2026-07-18
+
+- [X] First release as tidal-dl-max: PKCE login and HI_RES_LOSSLESS
+- [X] Refresh the API keys without a new release
+- [X] Show the correct Max-Q
+- [X] Support Python 3.10 - 3.14
 
 #### v2022-10-31
 

@@ -1,0 +1,50 @@
+name: Publish to PyPI
+
+# Uses PyPI trusted publishing: PyPI accepts uploads from this file in this repository, so
+# there is no token to store. Renaming this file breaks it until PyPI's settings match.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Check that the tag matches VERSION
+        run: |
+          version=$(sed -n "s/^VERSION = '\(.*\)'.*/\1/p" TIDALDL-PY/tidal_dl/printf.py | tr -d '\r')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match VERSION $version"
+            exit 1
+          fi
+
+      - name: Build and check
+        run: |
+          pip install build twine
+          bash build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: TIDALDL-PY/dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # lets PyPI verify that this workflow is the one uploading
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -14,15 +14,31 @@ the installed command stays `tidal-dl`. This is a fork of yaronzz/Tidal-Media-Do
 - `settings.py` — `Settings`/`TokenSettings` (`~/.tidal-dl.json`, `~/.tidal-dl.token.json`)
 - `apiKey.py` — client-id/secret table (embedded + optional remote gist refresh) + auth metadata
 - `pkce.py` — OAuth2 PKCE helpers (browser open, loopback callback server) + `SchemeStrategy` base;
-  per-OS `tidal://` registration lives in `pkce_windows.py` / `pkce_linux.py` / `pkce_macos.py`
+  per-OS `tidal://` registration lives in `pkce_windows.py` / `pkce_linux.py` / `pkce_macos.py`;
+  `pkce_android.py` finds and links the Android helper app
 - `model.py`, `paths.py`, `printf.py`, `download.py`, `decryption.py`, `enums.py`, `lang/`
+
+## Android login helper (TIDALDL-ANDROID/)
+Small Java app that owns `tidal://login/auth` on Android and forwards the code to
+`127.0.0.1:8989` (`pkce.DEFAULT_PORT`). Build steps and signing: `TIDALDL-ANDROID/README.md`.
+GitHub Releases are for this app only: `pkce_android.HELPER_URL` uses `releases/latest`, so
+publishing anything else there breaks the download link.
 
 ## Run / install
 Install from source: `cd TIDALDL-PY && pip install .` (or `pip install -e .` for dev), then
 `tidal-dl`. Or from PyPI: `pip install tidal-dl-max`. Imports are flat; `__init__.py` inserts
 `tidal_dl/` onto `sys.path` at runtime so the flat imports resolve when installed.
-Build a release: `python -m build` in `TIDALDL-PY/`; publish with `twine upload dist/*`.
-Bump `VERSION` in `printf.py` first (date format `YYYY.MM.DD.N`).
+
+## Release
+`tidal-dl-max` (PyPI):
+1. Set `VERSION` in `printf.py` (date format `YYYY.MM.DD.N`; PyPI never accepts the same version
+   twice) and add an entry to `TIDALDL-PY/updatelog.md`.
+2. Run `./build.sh` to check that the package builds, then commit and push.
+3. Push a tag `v<VERSION>`. `.github/workflows/publish.yml` builds and uploads it to PyPI through
+   trusted publishing, with no token. `./upload.sh` is the manual fallback and needs a token.
+
+Android helper app (GitHub Releases, only when it changes): raise the version in its manifest and
+push a `login-helper-v*` tag. Publish it before a `tidal-dl-max` release that depends on it.
 
 ## Conventions
 - Auth per client is selected by `apiKey` entry `authMethod` (`device` | `pkce`).
