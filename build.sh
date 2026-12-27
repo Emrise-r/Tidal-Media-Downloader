@@ -1,20 +1,13 @@
-rm -rf dist
-rm -rf build 
-rm -rf __init__.spec
+#!/usr/bin/env bash
+# Build the tidal-dl-max package for PyPI into TIDALDL-PY/dist (cleaned first).
+# Needs: pip install build twine. Use another Python with: PYTHON=python3 ./build.sh
+set -euo pipefail
+cd "$(dirname "$0")/TIDALDL-PY"
+PYTHON="${PYTHON:-python}"
 
-cd TIDALDL-PY
-rm -rf __init__.spec 
-rm -rf dist
-rm -rf build 
-rm -rf exe
-rm -rf MANIFEST.in
-rm -rf *.egg-info
+rm -rf dist build tidal_dl_max.egg-info
 
-python setup.py sdist bdist_wheel
-pyinstaller -F tidal_dl/__init__.py
-mkdir exe
-mv dist/__init__.exe exe/tidal-dl.exe
-
-pip uninstall -y tidal-dl
-
-cd ..
+# Both flags: plain `python -m build` makes the wheel from the sdist, which has no README,
+# and the PyPI page then shows one line instead of it.
+"$PYTHON" -m build --sdist --wheel
+"$PYTHON" -m twine check --strict dist/*

@@ -28,10 +28,16 @@ publishing anything else there breaks the download link.
 Install from source: `cd TIDALDL-PY && pip install .` (or `pip install -e .` for dev), then
 `tidal-dl`. Or from PyPI: `pip install tidal-dl-max`. Imports are flat; `__init__.py` inserts
 `tidal_dl/` onto `sys.path` at runtime so the flat imports resolve when installed.
-Build a release: `python -m build --sdist --wheel` in `TIDALDL-PY/`; publish with `twine upload`.
-Pass both flags: plain `python -m build` makes the wheel from the sdist, which has no README, and
-the PyPI page then shows one line instead of it.
-Bump `VERSION` in `printf.py` first (date format `YYYY.MM.DD.N`).
+
+## Release
+`tidal-dl-max` (PyPI):
+1. Set `VERSION` in `printf.py` (date format `YYYY.MM.DD.N`; PyPI never accepts the same version
+   twice) and add an entry to `TIDALDL-PY/updatelog.md`.
+2. `./build.sh` builds and checks the package.
+3. `./upload.sh` uploads it. This needs the maintainer's PyPI token, so a person runs it.
+
+Android helper app (GitHub Releases, only when it changes): raise the version in its manifest and
+push a `login-helper-v*` tag. Publish it before a `tidal-dl-max` release that depends on it.
 
 ## Conventions
 - Auth per client is selected by `apiKey` entry `authMethod` (`device` | `pkce`).

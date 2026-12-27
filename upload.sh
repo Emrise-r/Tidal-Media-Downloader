@@ -1,4 +1,7 @@
-cd TIDALDL-PY
-twine upload dist/*
+#!/usr/bin/env bash
+# Upload the package made by build.sh to PyPI. Twine asks for your API token.
+set -euo pipefail
+cd "$(dirname "$0")/TIDALDL-PY"
+PYTHON="${PYTHON:-python}"
 
-cd ..
+"$PYTHON" -m twine upload dist/*

@@ -84,7 +84,8 @@ while running).
 
 **First-time login (PKCE)**
 
-1. Run `tidal-dl`, choose `7` (Select APIKey) → `5` (_TIDAL Desktop (PKCE)_).
+1. Run `tidal-dl`. The first time, it asks for an API key: enter `5` (_Tidal client (PKCE)_).
+   If you already use another key, choose `7` → `5`. To log in again later, choose `2`.
 2. A browser opens — sign in and authorize. The `tidal://` redirect is captured
    automatically: on first run the CLI registers a per-OS URL-scheme handler
    (`pkce_windows` / `pkce_linux` / `pkce_macos`) so the code is delivered back
@@ -128,7 +129,8 @@ Termux can't receive the TIDAL login redirect itself, so a small companion app p
 1. In Termux: `pkg install python`, then `pip install tidal-dl-max`.
 2. Install the **[login helper app](https://github.com/Emrise-r/Tidal-Media-Downloader/releases/latest/download/tidal-dl-login-helper.apk)**
    (one time only). `tidal-dl` also offers this download at your first login.
-3. Run `tidal-dl`, choose `7` → `5`, and sign in.
+3. Run `tidal-dl`, enter `5` when it asks for an API key, and sign in. (To log in again
+   later, choose `2` in the menu.)
 4. When Android asks which app to use, pick **tidal-dl login helper** → **Just once**.
 
 The TIDAL app can stay installed. The helper only passes the login to `tidal-dl` on the same
@@ -227,9 +229,12 @@ Editable install so code changes are picked up without reinstalling:
 
 ```shell
 cd TIDALDL-PY
-pip uninstall -y tidal-dl
+pip uninstall -y tidal-dl tidal-dl-max
 pip install -e .
 ```
 
 `requirements.txt` additionally lists the optional GUI deps (`PyQt5`,
 `qt-material`); they are only needed for `tidal-dl -g`.
+
+Release steps for PyPI and the Android app are in
+[AGENTS.md](https://github.com/Emrise-r/Tidal-Media-Downloader/blob/master/AGENTS.md#release).
