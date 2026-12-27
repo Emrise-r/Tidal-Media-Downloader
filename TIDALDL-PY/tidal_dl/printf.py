@@ -22,7 +22,7 @@ from settings import *
 from lang.language import *
 
 
-VERSION = '2026.12.28.1'
+VERSION = '2026.12.28.2'
 __LOGO__ = rf'''
  /$$$$$$$$ /$$       /$$           /$$               /$$ /$$
 |__  $$__/|__/      | $$          | $$              | $$| $$

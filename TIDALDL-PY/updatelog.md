@@ -3,6 +3,7 @@ USE  pip install tidal-dl-max --upgrade
 
 #### v2026-12-28
 
+- [X] Security: check the TIDAL server certificate when logging in and refreshing the login
 - [X] Android (Termux): automatic login with the login helper app
 - [X] Fix the first menu input being lost after an automatic login
 - [X] Fix the paste prompt not listening after an empty line
