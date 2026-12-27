@@ -24,8 +24,7 @@ import requests
 from model import *
 from settings import *
 
-# SSL Warnings | retry number
-requests.packages.urllib3.disable_warnings()
+# retry number
 requests.adapters.DEFAULT_RETRIES = 5
 
 
@@ -113,7 +112,7 @@ class TidalAPI(object):
     def __post__(self, path, data, auth=None, urlpre='https://auth.tidal.com/v1/oauth2'):
         for index in range(3):
             try:
-                result = requests.post(urlpre + path, data=data, auth=auth, verify=False).json()
+                result = requests.post(urlpre + path, data=data, auth=auth).json()
                 return result
             except Exception as e:
                 if index == 2:
