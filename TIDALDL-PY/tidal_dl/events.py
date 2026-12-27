@@ -9,6 +9,7 @@
 @Desc    :
 """
 
+import download
 from download import *
 import pkce
 
@@ -45,9 +46,10 @@ def start_video(obj: Video):
 def start_artist(obj: Artist):
     albums = TIDAL_API.getArtistAlbums(obj.id, SETTINGS.includeEP)
     Printf.artist(obj, len(albums))
-    for item in albums:
+    for number, item in enumerate(albums, 1):
         if STOP.is_set():
             break
+        download.WATCH.part(number, len(albums))
         start_album(item)
 
 
