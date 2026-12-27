@@ -1,37 +1,22 @@
-<br>
-    <a href="https://github.com/yaronzz/Tidal-Media-Downloader-PRO">[GUI-REPOSITORY]</a>
-<br>
-
-![Tidal-Media-Downloader](https://socialify.git.ci/yaronzz/Tidal-Media-Downloader/image?description=1&font=Rokkitt&forks=1&issues=1&language=1&name=1&owner=1&pattern=Circuit%20Board&stargazers=1&theme=Dark)
-
+![Tidal-Media-Downloader](https://socialify.git.ci/Emrise-r/Tidal-Media-Downloader/image?description=1&font=Rokkitt&language=1&name=1&owner=1&pattern=Circuit%20Board&theme=Dark)
 
 <div align="center">
   <h1>Tidal-Media-Downloader</h1>
-  <a href="https://github.com/yaronzz/Tidal-Media-Downloader/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/yaronzz/Tidal-Media-Downloader.svg?style=flat-square" alt="">
+  <a href="https://github.com/Emrise-r/Tidal-Media-Downloader/blob/master/LICENSE">
+    <img src="https://img.shields.io/github/license/Emrise-r/Tidal-Media-Downloader.svg?style=flat-square" alt="License">
   </a>
-  <a href="https://github.com/yaronzz/Tidal-Media-Downloader/releases">
-    <img src="https://img.shields.io/github/v/release/yaronzz/Tidal-Media-Downloader.svg?style=flat-square" alt="">
+  <a href="https://pypi.org/project/tidal-dl-max/">
+    <img src="https://img.shields.io/pypi/v/tidal-dl-max.svg?style=flat-square" alt="PyPI version">
   </a>
-  <a href="https://www.python.org/">
-    <img src="https://img.shields.io/github/issues/yaronzz/Tidal-Media-Downloader.svg?style=flat-square" alt="">
-  </a>
-  <a href="https://github.com/yaronzz/Tidal-Media-Downloader">
-    <img src="https://img.shields.io/github/downloads/yaronzz/Tidal-Media-Downloader/total?label=tidal-gui%20download" alt="">
-  </a>
-  <a href="https://pypi.org/project/tidal-dl/">
-    <img src="https://img.shields.io/pypi/dm/tidal-dl?label=tidal-dl%20download" alt="">
-  </a>
-  <a href="https://github.com/yaronzz/Tidal-Media-Downloader/actions/workflows/build.yml">
-    <img src="https://github.com/yaronzz/Tidal-Media-Downloader/actions/workflows/build.yml/badge.svg" alt="">
+  <a href="https://pypi.org/project/tidal-dl-max/">
+    <img src="https://img.shields.io/pypi/pyversions/tidal-dl-max.svg?style=flat-square" alt="Python versions">
   </a>
 </div>
 <p align="center">
-  «Tidal-Media-Downloader» is an application that lets you download videos and tracks from Tidal. It supports two version: tidal-dl and tidal-gui. (This repository only contains tidal-dl, and the release isn't the newest gui version.)
+  A command-line tool that downloads tracks, albums, playlists and videos from TIDAL.
     <br>
-        <a href="https://github.com/yaronzz/Tidal-Media-Downloader-PRO/releases">Download</a> |
-        <a href="https://doc.yaronzz.com/post/tidal_dl_installation/">Documentation</a> |
-        <a href="https://doc.yaronzz.com/post/tidal_dl_installation_chn/">中文文档</a> |
+        <a href="https://pypi.org/project/tidal-dl-max/">PyPI</a> |
+        <a href="https://github.com/Emrise-r/Tidal-Media-Downloader#android-termux">Android (Termux)</a>
     <br>
 </p>
 
@@ -43,6 +28,7 @@
 > What this fork adds:
 > - **OAuth2 PKCE login** (API key index `5`), unlocking **HI_RES_LOSSLESS** (24-bit FLAC)
 > - A per-OS `tidal://` callback handler so the browser login completes automatically
+>   (Windows, Linux, macOS, and Android with the [login helper app](https://github.com/Emrise-r/Tidal-Media-Downloader#android-termux))
 > - Verified support for **Python 3.10 – 3.14**
 > - Corrected `Max-Q` reporting from `mediaMetadata` tags
 >
@@ -71,14 +57,10 @@ pip install tidal-dl-max --upgrade
 | tidal-dl -l "https://tidal.com/browse/track/70973230" | Download link              |
 | tidal-dl -g                                           | Show simple-gui            |
 
-If you are using windows system, you can use [tidal-pro](https://github.com/yaronzz/Tidal-Media-Downloader-PRO)
-
 ## 🛠️ Build from source (PKCE / HI_RES_LOSSLESS fork)
 
-> The PyPI package above is the original **device-flow** build. This fork
-> (`feature/oauth2-pkce-flow`) adds an **OAuth2 PKCE login** (API key index `5`,
-> _TIDAL Desktop (PKCE)_) that unlocks **HI_RES_LOSSLESS**. It is not on PyPI —
-> install it from source.
+> Most people should use `pip install tidal-dl-max` above. Build from source only to
+> change the code or try something that isn't released yet.
 
 **Prerequisites**
 
@@ -139,13 +121,18 @@ terminal — it's the built-in fallback.
 - **macOS** — no competing packaged app, so the handler registers and
   auto-capture works out of the box (manual paste remains the fallback).
 
-### Nightly Builds
+### Android (Termux)
 
-|Download nightly builds from continuous integration: 	| [![Build Status][Build]][Actions] 
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+Termux can't receive the TIDAL login redirect itself, so a small companion app passes it on.
 
-[Actions]: https://github.com/yaronzz/Tidal-Media-Downloader/actions
-[Build]: https://github.com/yaronzz/Tidal-Media-Downloader/workflows/Tidal%20Media%20Downloader/badge.svg
+1. In Termux: `pkg install python`, then `pip install tidal-dl-max`.
+2. Install the **[login helper app](https://github.com/Emrise-r/Tidal-Media-Downloader/releases/latest/download/tidal-dl-login-helper.apk)**
+   (one time only). `tidal-dl` also offers this download at your first login.
+3. Run `tidal-dl`, choose `7` → `5`, and sign in.
+4. When Android asks which app to use, pick **tidal-dl login helper** → **Just once**.
+
+The TIDAL app can stay installed. The helper only passes the login to `tidal-dl` on the same
+phone and stores nothing; its source is in [`TIDALDL-ANDROID/`](https://github.com/Emrise-r/Tidal-Media-Downloader/tree/master/TIDALDL-ANDROID).
 
 ## 🤖 Features
 - Download album \ track \ video \ playlist \ artist-albums

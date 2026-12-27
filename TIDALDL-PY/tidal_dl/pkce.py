@@ -16,6 +16,7 @@
 import json
 import os
 import platform
+import select
 import shutil
 import subprocess
 import sys
@@ -222,6 +223,53 @@ class CallbackServer:
         _clear_callback_info()
 
 
+class _PasteReader:
+    """
+    Reads pasted lines without blocking. A thread parked in input() can't be cancelled:
+    after an automatic login it would swallow the next thing typed at the menu.
+    """
+
+    def __init__(self):
+        self._typed = ''
+        self._console = platform.system() == 'Windows' and sys.stdin.isatty()
+
+    def poll(self):
+        """Return the next complete line, or None if there isn't one yet."""
+        return self._poll_console() if self._console else self._poll_stream()
+
+    def _poll_stream(self):
+        try:
+            if not select.select([sys.stdin], [], [], 0)[0]:
+                return None
+            return sys.stdin.readline()
+        except (OSError, ValueError):
+            return None  # not pollable (e.g. a pipe on Windows): no paste there
+
+    def _poll_console(self):
+        # select() doesn't support the Windows console, so read and echo key by key.
+        import msvcrt
+        while msvcrt.kbhit():
+            ch = msvcrt.getwch()
+            if ch in ('\x00', '\xe0'):
+                msvcrt.getwch()  # second half of an arrow/function key
+            elif ch == '\x03':
+                raise KeyboardInterrupt
+            elif ch in ('\r', '\n'):
+                line, self._typed = self._typed, ''
+                msvcrt.putwch('\r')
+                msvcrt.putwch('\n')
+                return line
+            elif ch == '\b':
+                if self._typed:
+                    self._typed = self._typed[:-1]
+                    for c in '\b \b':
+                        msvcrt.putwch(c)
+            else:
+                self._typed += ch
+                msvcrt.putwch(ch)
+        return None
+
+
 def wait_for_code(server, timeout=300, allow_paste=True, expected_state=None):
     """
     Wait up to `timeout` seconds for an authorization code from any of three
@@ -229,26 +277,16 @@ def wait_for_code(server, timeout=300, allow_paste=True, expected_state=None):
     the shared code file (scheme handler wrote it there), or the user pasting the
     redirected URL/code at the prompt. Returns the code or None.
     """
-    result = {'code': None}
-
-    if allow_paste:
-        def _reader():
-            try:
-                line = input()
-            except (EOFError, KeyboardInterrupt):
-                return
-            code, _ = parse_code(line)
-            if code:
-                result['code'] = code
-
-        threading.Thread(target=_reader, daemon=True).start()
+    paste = _PasteReader() if allow_paste and sys.stdin is not None else None
 
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if server is not None and server.event.is_set():
             return server.auth_code
-        if result['code']:
-            return result['code']
+        if paste:
+            code, _ = parse_code(paste.poll())
+            if code:
+                return code
         code = _read_authcode(expected_state)
         if code:
             return code
@@ -326,10 +364,18 @@ class SchemeStrategy:
         raise NotImplementedError
 
 
+def login_helper_url():
+    """Download link for the Android login helper if this phone still needs it, else None."""
+    if not _is_termux():
+        return None
+    import pkce_android
+    return pkce_android.HELPER_URL if pkce_android.helper_missing() else None
+
+
 def _make_scheme_strategy():
     """Return a SchemeStrategy for the current OS, or None if unsupported."""
     if _is_termux():
-        return None  # Android/Termux: no OS scheme registration; manual paste is used
+        return None  # Android: the login helper app owns the scheme (see pkce_android)
     system = platform.system()
     if system == 'Windows':
         from pkce_windows import WindowsSchemeStrategy as Strategy

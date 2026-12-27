@@ -22,7 +22,7 @@ from settings import *
 from lang.language import *
 
 
-VERSION = '2026.07.18.3'
+VERSION = '2026.12.28.1'
 __LOGO__ = rf'''
  /$$$$$$$$ /$$       /$$           /$$               /$$ /$$
 |__  $$__/|__/      | $$          | $$              | $$| $$
@@ -33,7 +33,7 @@ __LOGO__ = rf'''
    | $$   | $$|  $$$$$$$|  $$$$$$$| $$        |  $$$$$$$| $$
    |__/   |__/ \_______/ \_______/|__/         \_______/|__/
 
-       https://github.com/yaronzz/Tidal-Media-Downloader
+       https://github.com/Emrise-r/Tidal-Media-Downloader
 
                         {VERSION}
 '''
@@ -73,7 +73,7 @@ class Printf(object):
 
     @staticmethod
     def checkVersion():
-        onlineVer = aigpy.pip.getLastVersion('tidal-dl')
+        onlineVer = aigpy.pip.getLastVersion('tidal-dl-max')
         if onlineVer is not None:
             icmp = aigpy.system.cmpVersion(onlineVer, VERSION)
             if icmp > 0:

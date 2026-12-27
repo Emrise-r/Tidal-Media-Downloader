@@ -7,8 +7,8 @@ body:
     attributes:
       value: |
         Please search for this issue in issues-page first. Avoid duplication.
-        Please read Wiki first.
-        https://github.com/yaronzz/Tidal-Media-Downloader/wiki
+        Please read the README first.
+        https://github.com/Emrise-r/Tidal-Media-Downloader#readme
   - type: textarea
     id: which-tool
     attributes:

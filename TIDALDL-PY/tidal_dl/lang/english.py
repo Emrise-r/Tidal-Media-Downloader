@@ -103,6 +103,10 @@ class LangEnglish(object):
     AUTH_WAITING = "Waiting for authorization..."
     AUTH_TIMEOUT = "Operation timed out."
     AUTH_BROWSER_FAILED = "Couldn't open a browser. Open the link above manually."
+    AUTH_HELPER_MISSING = ("On Android, the login needs a small helper app to come back to tidal-dl "
+                           "(one time only): {}")
+    AUTH_HELPER_DOWNLOAD = "Download it now? ('0'-No,'1'-Yes):"
+    AUTH_HELPER_CONTINUE = "Open the downloaded file to install it, then come back here and press Enter:"
     AUTH_MANUAL_PASTE = ("After authorizing, login continues automatically. If it doesn't, "
                          "paste the redirected URL (or the code) here and press Enter.")
 

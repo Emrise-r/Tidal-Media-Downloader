@@ -137,7 +137,8 @@ Work done after the original plan landed:
 - **OS scheme registration refactor**: split into `pkce_windows/linux/macos.py` behind a
   `SchemeStrategy` base (see AGENTS.md), force-register on each launch/login, clearer Windows
   prompt label. On Windows the classic desktop TIDAL must replace the MSIX Store app (which
-  claims `tidal://` at the manifest level). Termux has no scheme handler — reuse a copied token.
+  claims `tidal://` at the manifest level). Termux has no scheme handler; the
+  companion app in `TIDALDL-ANDROID/` receives the redirect and forwards it to the loopback server.
 - **Remote keys re-enabled (reversal of the original decision)**: `apiKey.py` now refreshes the
   key table from a raw gist (`__KEYS_URL__`, or `TIDAL_KEYS_URL`) at startup, falling back to the
   embedded keys on any error. Verification #1 above ("no github HTTP") no longer applies. Keep the

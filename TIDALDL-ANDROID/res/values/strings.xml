@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">tidal-dl login helper</string>
+    <string name="ready">Ready. Start the login in tidal-dl. After you sign in, choose this app and tap \"Just once\".</string>
+    <string name="sending">Sending the login to tidal-dl…</string>
+    <string name="sent">Login sent to tidal-dl</string>
+    <string name="not_waiting">tidal-dl isn\'t waiting for a login. If it is still open, copy the link and paste it there. Otherwise start the login again.</string>
+    <string name="rejected">This login is from an older attempt. Start the login again in tidal-dl.</string>
+    <string name="tidal_error">TIDAL didn\'t complete the login. Start it again in tidal-dl.</string>
+    <string name="copy_link">Copy link</string>
+    <string name="copied">Link copied</string>
+    <string name="open_termux">Open Termux</string>
+    <string name="no_termux">Termux isn\'t installed</string>
+</resources>

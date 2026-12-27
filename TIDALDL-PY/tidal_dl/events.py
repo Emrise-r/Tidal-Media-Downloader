@@ -266,10 +266,23 @@ def loginByWeb():
         return False
 
 
+def __offerLoginHelper__():
+    """On Android the TIDAL app takes the login redirect unless our helper app is installed."""
+    url = pkce.login_helper_url()
+    if url is None:
+        return
+    print(getattr(LANG.select, 'AUTH_HELPER_MISSING', LangEnglish.AUTH_HELPER_MISSING).format(
+        aigpy.cmd.green(url)))
+    if Printf.enterBool(getattr(LANG.select, 'AUTH_HELPER_DOWNLOAD', LangEnglish.AUTH_HELPER_DOWNLOAD)):
+        pkce.open_browser(url)
+        Printf.enter(getattr(LANG.select, 'AUTH_HELPER_CONTINUE', LangEnglish.AUTH_HELPER_CONTINUE))
+
+
 def loginByPkce():
     """OAuth2 authorization-code + PKCE login (gcloud-style)."""
     server = None
     try:
+        __offerLoginHelper__()  # before the 5-minute login window starts
         print(LANG.select.AUTH_START_LOGIN)
         # Re-assert our tidal:// handler right before login so the redirect is
         # delivered to this CLI even if another app grabbed the scheme meanwhile.

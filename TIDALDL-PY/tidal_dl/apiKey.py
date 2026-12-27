@@ -64,7 +64,7 @@ __KEYS_JSON__ = '''
             "clientSecret": "VJKhDFqJPqvsPVNBV6ukXTJmwlvbttP7wlMlrc72se4=",
             "authMethod": "device",
             "valid": "True",
-            "from": "1nikolas (https://github.com/yaronzz/Tidal-Media-Downloader/pull/840)"
+            "from": "1nikolas"
         },
         {
             "platform": "Tidal client (PKCE)",
