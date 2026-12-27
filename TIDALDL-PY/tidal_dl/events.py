@@ -46,6 +46,8 @@ def start_artist(obj: Artist):
     albums = TIDAL_API.getArtistAlbums(obj.id, SETTINGS.includeEP)
     Printf.artist(obj, len(albums))
     for item in albums:
+        if STOP.is_set():
+            break
         start_album(item)
 
 

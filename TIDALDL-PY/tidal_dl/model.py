@@ -39,6 +39,13 @@ class Artist(aigpy.model.ModelBase):
         self.picture = None
 
 
+class MediaMetadata(aigpy.model.ModelBase):
+    def __init__(self) -> None:
+        super().__init__()
+        # e.g. ["HIRES_LOSSLESS", "LOSSLESS", "MQA", "DOLBY_ATMOS"]
+        self.tags = None
+
+
 class Album(aigpy.model.ModelBase):
     def __init__(self) -> None:
         super().__init__()
@@ -54,6 +61,7 @@ class Album(aigpy.model.ModelBase):
         self.cover = None
         self.explicit = False
         self.audioQuality = None
+        self.mediaMetadata = MediaMetadata()
         self.audioModes = None
         self.artist = Artist()
         self.artists = Artist()
@@ -70,13 +78,6 @@ class Playlist(aigpy.model.ModelBase):
         self.duration = 0
         self.image = None
         self.squareImage = None
-
-
-class MediaMetadata(aigpy.model.ModelBase):
-    def __init__(self) -> None:
-        super().__init__()
-        # e.g. ["HIRES_LOSSLESS", "LOSSLESS", "MQA", "DOLBY_ATMOS"]
-        self.tags = None
 
 
 class Track(aigpy.model.ModelBase):
