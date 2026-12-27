@@ -20,6 +20,25 @@ from tidal import *
 STOP = threading.Event()
 
 
+class Watch:
+    """Is told about every song of a download. This one does nothing; the window has its own."""
+
+    def part(self, number, total):
+        """An artist: album `number` of `total` starts."""
+
+    def queued(self, items, parent):
+        """These songs or videos of an album or playlist come next."""
+
+    def started(self, item):
+        """May return an aigpy UserProgress, which is told how much of the song has arrived."""
+
+    def finished(self, item, error):
+        """`error` is empty if it worked."""
+
+
+WATCH = Watch()
+
+
 def __isSkip__(finalpath, url):
     if not SETTINGS.checkExist:
         return False
@@ -113,6 +132,13 @@ def downloadAlbumInfo(album, tracks):
 
 
 def downloadVideo(video: Video, album: Album = None, playlist: Playlist = None):
+    WATCH.started(video)
+    result = __downloadVideo__(video, album, playlist)
+    WATCH.finished(video, '' if result is True else result[1])
+    return result
+
+
+def __downloadVideo__(video: Video, album: Album = None, playlist: Playlist = None):
     try:
         stream = TIDAL_API.getVideoStreamUrl(video.id, SETTINGS.videoQuality)
         path = getVideoPath(video, album, playlist)
@@ -145,6 +171,13 @@ def downloadVideo(video: Video, album: Album = None, playlist: Playlist = None):
 def downloadTrack(track: Track, album=None, playlist=None, userProgress=None, partSize=1048576):
     if STOP.is_set():
         return False, 'stopped'
+    userProgress = WATCH.started(track) or userProgress
+    check, err = __downloadTrack__(track, album, playlist, userProgress, partSize)
+    WATCH.finished(track, '' if check else err)
+    return check, err
+
+
+def __downloadTrack__(track: Track, album, playlist, userProgress, partSize):
     try:
         stream = TIDAL_API.getStreamUrl(track.id, SETTINGS.audioQuality)
         path = getTrackPath(track, stream, album, playlist)
@@ -205,6 +238,7 @@ def downloadTracks(tracks, album: Album = None, playlist: Playlist = None):
             downloadCover(album)
         return album
 
+    WATCH.queued(tracks, album or playlist)
     if not SETTINGS.multiThread:
         for index, item in enumerate(tracks):
             if STOP.is_set():
@@ -228,6 +262,7 @@ def downloadTracks(tracks, album: Album = None, playlist: Playlist = None):
 
 
 def downloadVideos(videos, album: Album, playlist=None):
+    WATCH.queued(videos, album or playlist)
     for item in videos:
         if STOP.is_set():
             break

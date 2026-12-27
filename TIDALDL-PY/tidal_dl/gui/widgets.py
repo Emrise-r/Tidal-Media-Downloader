@@ -14,13 +14,15 @@ from gui.style import MUTED, drawGlyph, glyph
 class KeyboardFocus:
     """Remembers whether the keyboard is in use: only then is the current row outlined."""
     keyboard = False
+    NAVIGATION = (Qt.Key_Up, Qt.Key_Down, Qt.Key_PageUp, Qt.Key_PageDown, Qt.Key_Home, Qt.Key_End, Qt.Key_Space)
 
     def focusInEvent(self, event):
         self.keyboard = event.reason() in (Qt.TabFocusReason, Qt.BacktabFocusReason)
         super().focusInEvent(event)
 
     def keyPressEvent(self, event):
-        self.keyboard = True
+        if event.key() in self.NAVIGATION:  # not for every key: a screenshot shortcut isn't navigation
+            self.keyboard = True
         super().keyPressEvent(event)
         self.viewport().update()
 

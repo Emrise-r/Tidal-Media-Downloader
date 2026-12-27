@@ -44,6 +44,9 @@ class Window(QWidget):
         self.setKind(Type.Track)
         self.updateDownload()
 
+    def resizeEvent(self, event):
+        self.downloads.songs.updateGeometry()  # it shows fewer songs in a small window
+
     def start(self):
         self.message('Search for music, or choose one of your playlists.')
         self.sidebar.start()

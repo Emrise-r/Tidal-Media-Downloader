@@ -17,10 +17,11 @@ the installed command stays `tidal-dl`. This is a fork of yaronzz/Tidal-Media-Do
   per-OS `tidal://` registration lives in `pkce_windows.py` / `pkce_linux.py` / `pkce_macos.py`;
   `pkce_android.py` finds and links the Android helper app
 - `gui/` — `tidal-dl -g`, a PyQt5 window that is loaded only when used. `app.py` starts it, `window.py` is
-  the main window (search and results), `sidebar.py` playlists and login, `downloads.py` the progress card
+  the main window (search and results), `sidebar.py` playlists and login, `downloads.py` + `songs.py` the progress card
   and Stop, `options.py` folder and quality, `table.py` + `rows.py` the list, `workers.py` threads,
   `style.py` + `widgets.py` the look.
-  TIDAL calls run in worker threads; printed output is captured for the progress bar and details log
+  TIDAL calls run in worker threads; printed output is captured for the details log, and the
+  download loops tell `download.WATCH` about each song
 - `model.py`, `paths.py`, `printf.py`, `download.py`, `decryption.py`, `enums.py`, `lang/`
 
 ## Android login helper (TIDALDL-ANDROID/)
