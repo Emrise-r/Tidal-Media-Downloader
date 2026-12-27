@@ -1,6 +1,13 @@
 TYPE tidal-dl-max (command: tidal-dl)
 USE  pip install tidal-dl-max --upgrade
 
+#### v2026-12-28 (2026.12.28.3)
+
+- [X] New GUI (`tidal-dl -g`): sharp on high-DPI screens, results table with tick boxes, background downloads
+- [X] GUI: stop a running download; the current song finishes first
+- [X] GUI: log in from the window, and download a whole playlist with one button
+- [X] GUI: only PyQt5 is needed now: `pip3 install PyQt5`
+
 #### v2026-12-28
 
 - [X] Security: check the TIDAL server certificate when logging in and refreshing the login
