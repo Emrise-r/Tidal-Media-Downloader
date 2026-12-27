@@ -1,68 +1,40 @@
 {
-    // 使用 IntelliSense 了解相关属性。 
-    // 悬停以查看现有属性的描述。
-    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    // Run and debug tidal-dl from VS Code (Run and Debug, or F5). Needs the "Python" extension,
+    // and: pip3 install -r TIDALDL-PY/requirements.txt PyQt5
     "version": "0.2.0",
     "configurations": [
-
-        
         {
-            "name": "Python: current",
-            "type": "python",
+            "name": "tidal-dl: menu",
+            "type": "debugpy",
             "request": "launch",
-            "program": "${file}",
+            "program": "${workspaceFolder}/TIDALDL-PY/tidal_dl/__init__.py",
             "console": "integratedTerminal",
-            // "python": "python3",
-            "env": {
-                "PYTHONPATH": "${workspaceRoot}/TIDALDL-PY/tidal_dl/"
-            },
             "justMyCode": false
         },
         {
-            "name": "Python: common line",
-            "type": "python",
+            "name": "tidal-dl: window",
+            "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceRoot}/TIDALDL-PY/tidal_dl/__init__.py",
+            "program": "${workspaceFolder}/TIDALDL-PY/tidal_dl/__init__.py",
+            "args": ["-g"],
             "console": "integratedTerminal",
-            // "python": "python3",
-            "env": {
-                "PYTHONPATH": "${workspaceRoot}/TIDALDL-PY/tidal_dl/"
-            },
-            "args": [
-                "--link",
-                "https://tidal.com/browse/track/70973230",
-                "-o",
-                "e:\\test",
-                "-q",
-                "0",
-                "-g"
-            ]
+            "justMyCode": false
         },
         {
-            "name": "Python: main",
-            "type": "python",
+            "name": "tidal-dl: download a link",
+            "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceRoot}/TIDALDL-PY/tidal_dl/__init__.py",
+            "program": "${workspaceFolder}/TIDALDL-PY/tidal_dl/__init__.py",
+            "args": ["-l", "${input:link}"],
             "console": "integratedTerminal",
-            // "python": "python3",
-            "env": {
-                "PYTHONPATH": "${workspaceRoot}/TIDALDL-PY/tidal_dl/"
-            },
             "justMyCode": false
-
-        },
+        }
+    ],
+    "inputs": [
         {
-            "name": "Python: gui",
-            "type": "python",
-            "request": "launch",
-            "program": "${workspaceRoot}/TIDALDL-PY/tidal_gui/__init__.py",
-            "console": "integratedTerminal",
-            // "python": "python3",
-            "env": {
-                "PYTHONPATH": "${workspaceRoot}/TIDALDL-PY/tidal_dl/"
-            },
-            "justMyCode": false
-
+            "id": "link",
+            "type": "promptString",
+            "description": "TIDAL link or ID to download"
         }
     ]
 }
