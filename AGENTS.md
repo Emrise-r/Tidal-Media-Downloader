@@ -33,8 +33,9 @@ Install from source: `cd TIDALDL-PY && pip install .` (or `pip install -e .` for
 `tidal-dl-max` (PyPI):
 1. Set `VERSION` in `printf.py` (date format `YYYY.MM.DD.N`; PyPI never accepts the same version
    twice) and add an entry to `TIDALDL-PY/updatelog.md`.
-2. `./build.sh` builds and checks the package.
-3. `./upload.sh` uploads it. This needs the maintainer's PyPI token, so a person runs it.
+2. Run `./build.sh` to check that the package builds, then commit and push.
+3. Push a tag `v<VERSION>`. `.github/workflows/publish.yml` builds and uploads it to PyPI through
+   trusted publishing, with no token. `./upload.sh` is the manual fallback and needs a token.
 
 Android helper app (GitHub Releases, only when it changes): raise the version in its manifest and
 push a `login-helper-v*` tag. Publish it before a `tidal-dl-max` release that depends on it.
