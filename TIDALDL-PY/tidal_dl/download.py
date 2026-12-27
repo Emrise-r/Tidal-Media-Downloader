@@ -9,11 +9,15 @@
 @Desc    :
 '''
 
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from decryption import *
 from printf import *
 from tidal import *
+
+# Set by the window's Stop button: the current song finishes, the rest are left out.
+STOP = threading.Event()
 
 
 def __isSkip__(finalpath, url):
@@ -139,6 +143,8 @@ def downloadVideo(video: Video, album: Album = None, playlist: Playlist = None):
 
 
 def downloadTrack(track: Track, album=None, playlist=None, userProgress=None, partSize=1048576):
+    if STOP.is_set():
+        return False, 'stopped'
     try:
         stream = TIDAL_API.getStreamUrl(track.id, SETTINGS.audioQuality)
         path = getTrackPath(track, stream, album, playlist)
@@ -201,6 +207,8 @@ def downloadTracks(tracks, album: Album = None, playlist: Playlist = None):
 
     if not SETTINGS.multiThread:
         for index, item in enumerate(tracks):
+            if STOP.is_set():
+                break
             itemAlbum = album
             if itemAlbum is None:
                 itemAlbum = __getAlbum__(item)
@@ -209,6 +217,8 @@ def downloadTracks(tracks, album: Album = None, playlist: Playlist = None):
     else:
         thread_pool = ThreadPoolExecutor(max_workers=5)
         for index, item in enumerate(tracks):
+            if STOP.is_set():
+                break
             itemAlbum = album
             if itemAlbum is None:
                 itemAlbum = __getAlbum__(item)
@@ -219,4 +229,6 @@ def downloadTracks(tracks, album: Album = None, playlist: Playlist = None):
 
 def downloadVideos(videos, album: Album, playlist=None):
     for item in videos:
+        if STOP.is_set():
+            break
         downloadVideo(item, album, playlist)

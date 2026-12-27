@@ -55,7 +55,17 @@ pip install tidal-dl-max --upgrade
 | tidal-dl                                              | Show interactive interface |
 | tidal-dl -h                                           | Show help-message          |
 | tidal-dl -l "https://tidal.com/browse/track/70973230" | Download link              |
-| tidal-dl -g                                           | Show simple-gui            |
+| tidal-dl -g                                           | Show the GUI (see below)   |
+
+### GUI (Windows, Linux, macOS)
+
+The GUI needs one extra package:
+
+```shell
+pip3 install PyQt5
+```
+
+Start it with `tidal-dl -g`. If you aren't logged in yet, click **Log in with TIDAL**.
 
 ## 🛠️ Build from source (PKCE / HI_RES_LOSSLESS fork)
 
@@ -233,8 +243,7 @@ pip uninstall -y tidal-dl tidal-dl-max
 pip install -e .
 ```
 
-`requirements.txt` additionally lists the optional GUI deps (`PyQt5`,
-`qt-material`); they are only needed for `tidal-dl -g`.
+For the GUI, also run `pip3 install PyQt5`.
 
 Release steps for PyPI and the Android app are in
 [AGENTS.md](https://github.com/Emrise-r/Tidal-Media-Downloader/blob/master/AGENTS.md#release).
