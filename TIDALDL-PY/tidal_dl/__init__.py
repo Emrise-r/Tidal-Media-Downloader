@@ -31,7 +31,7 @@ def mainCommand():
     try:
         opts, args = getopt.getopt(sys.argv[1:],
                                    "hvgl:o:q:r:",
-                                   ["help", "version", "gui", "link=", "output=", "quality", "resolution",
+                                   ["help", "version", "gui", "link=", "output=", "quality=", "resolution=",
                                     "auth-callback="])
     except getopt.GetoptError as errmsg:
         Printf.err(vars(errmsg)['msg'] + ". Use 'tidal-dl -h' for usage.")
