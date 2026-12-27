@@ -1,6 +1,12 @@
 TYPE tidal-dl-max (command: tidal-dl)
 USE  pip install tidal-dl-max --upgrade
 
+#### v2026-12-28 (2026.12.28.4)
+
+- [X] GUI: show every song of a download with its own progress
+- [X] GUI: the main bar fills once for the whole album, playlist or artist
+- [X] Fix `--quality` and `--resolution`, which ignored their value and saved a low quality
+
 #### v2026-12-28 (2026.12.28.3)
 
 - [X] New GUI (`tidal-dl -g`): sharp on high-DPI screens, results table with tick boxes, background downloads
